@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.column {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 1rem;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.column h2 {
+  text-align: center;
+  padding: 12px;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  font-size: 1.3rem;
+}
+
+#todo h2    { background: #ffeaa7; color: #2d3436; }
+#doing h2   { background: #a29bfe; color: white; }
+#done h2    { background: #55efc4; color: #2d3436; }
+
+.task-list {
+  flex: 1;
+  min-height: 100px;
+  padding: 0.5rem;
+}
+
+.task {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: grab;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+.task:active {
+  cursor: grabbing;
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.task.dragging {
+  opacity: 0.4;
+  transform: rotate(3deg);
+}
+
+.task .delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: #ff7675;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.task .delete-btn:hover {
+  opacity: 1;
+  background: #d63031;
+}
+
+.add-btn {
+  background: #0984e3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 1rem auto;
+  width: 90%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-btn:hover {
+  background: #0652a3;
+}
+
+@media (max-width: 800px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}

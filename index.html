@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Kanban Board</h1>
+
+    <div class="kanban-board" id="board">
+      
+      <div class="column" id="todo" data-status="todo">
+        <h2>To Do</h2>
+        <div class="task-list" id="todo-list"></div>
+        <button class="add-btn" data-column="todo">+ Add Task</button>
+      </div>
+
+      <div class="column" id="doing" data-status="doing">
+        <h2>Doing</h2>
+        <div class="task-list" id="doing-list"></div>
+        <button class="add-btn" data-column="doing">+ Add Task</button>
+      </div>
+
+      <div class="column" id="done" data-status="done">
+        <h2>Done</h2>
+        <div class="task-list" id="done-list"></div>
+        <button class="add-btn" data-column="done">+ Add Task</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
